@@ -1,41 +1,58 @@
-# Welcome
+# Bienvenido al Wiki de las prácticas de Sistemas Informáticos Industriales (Curso 2025-2026)#
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+Aquí encontrarás los guiones y el código correspondiente a cada una de
+las prácticas.
 
-## Wiki features
+[comment]: #  (La versión de la Ubuntu instalada en el *laboratorio de Informática* es la 22.04, que se puede descargar de aquí <http://www.ubuntu.com/download/desktop>. Necesitarás tener los siguientes paquetes instalados: g++, git, freeglut3-dev, cmake (en algunos casos ha dado un fallo de OpenGL y se ha resuelto instalando los paquetes mesa-common-dev y libglu1-mesa-dev). Opcionalmente, gitk y cmake-gui. )
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax. The [MarkDownDemo tutorial](https://bitbucket.org/tutorials/markdowndemo) shows how various elements are rendered. The [Bitbucket documentation](https://confluence.atlassian.com/x/FA4zDQ) has more information about using a wiki.
+La versión de la Ubuntu disponible actualmente es
+la 24.04, que se puede descargar de aquí <http://www.ubuntu.com/download/desktop>.
 
-The wiki itself is actually a git repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
+Necesitarás tener los siguientes paquetes instalados: **g++**, **git**, **freeglut3-dev**, **cmake** (en algunos casos ha dado un fallo de OpenGL y se ha resuelto instalando los paquetes **mesa-common-dev** y **libglu1-mesa-dev**). Opcionalmente, **gitk** y **cmake-gui**. Aparte de la información ya facilitada en clase, para más información sobre el concepto de paquete de software y su instalación, se puede consultar: https://help.ubuntu.com/community/InstallingSoftware
 
-Go ahead and try:
+**Requisito:** Para la realización de las prácticas se requiere tener una
+cuenta de usuario en **Bitbucket**, donde se vea claramente el nombre y
+apellidos del alumno.
+
+**Muy importante**: El repositorio de prácticas del alumno debe permanecer
+**público y accesible durante todo el semestre** para que los profesores
+evalúen su trabajo.
+
+
+## Normas básicas para trabajar en el laboratorio ##
+
+Debido a que el ordenador del laboratorio se utiliza por todos los
+alumnos de la asignatura, es necesario tener cuidado con los archivos de
+prácticas y hacer un uso adecuado.
+
+ * El primer paso debe ser crear un directorio personal de trabajo
+    durante tu sesión (por ejemplo, con tu número de matrícula o nombre): 
 
 ```
-$ git clone https://rcedazo@bitbucket.org/rcedazo/sii_c2526.git/wiki
+$ mkdir matrícula
+$ cd matrícula
 ```
 
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
+* Debes establecer la identidad para trabajar con Bitbucket:
 
-## Syntax highlighting
-
-
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
-
-[Pygments]: http://pygments.org/
-
-
-Here's an example of some Python code:
-
-```python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
+```
+$ git config --global user.name "USUARIO"
+$ git config –-global user.email "EMAIL_BITBUCKET"
 ```
 
+ * Cuando termines tu sesión, acuérdate de borrar tu directorio de trabajo y la identidad de Bitbucket (archivo /home/sii/.gitconfig) tras haber salvaguardado tu trabajo en el repositorio:
 
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
+```
+$ cd
+$ rm -rf matrícula
+$ rm /home/sii/.gitconfig
+```
 
+## Listado de prácticas ##
 
-Have fun!
+  * [Práctica 1 - Entorno de desarrollo bajo Linux](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica1-Entorno-desarrollo-Linux)
+  * [Práctica 2 - Código inicial](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica2-Codigo-inicial)
+  * [Práctica 3 - Comunicación interprocesos](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica3-Comunicacion-interprocesos)
+* [Práctica 4 - Concurrencia](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica4-Concurrencia)
+* [Práctica 5 - Comunicación con sockets](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica5-Comunicacion-sockets)
+[comment]: #  (Ejemplo de comentario: * [Práctica 5 - Comunicación con sockets](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica5-Comunicacion-sockets) )
