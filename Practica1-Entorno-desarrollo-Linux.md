@@ -2,15 +2,206 @@
 
 ## Objetivos de la práctica
 
-* Familiarizarse con el sistema operativo **Linux**, aprendiendo los comandos básicos necesarios para navegar por el sistema de archivos y ejecutar programas.  
-* Conocer y comenzar a utilizar el entorno de desarrollo que se empleará a lo largo de las 5 prácticas:  
-  * **Git**, como herramienta de control de versiones. Se utiliza BitBucket.
-  * **CMake**, para la generación y configuración del entorno de compilación. Se utiliza el fichero CMakeLists.txt.
-  * **Make**, para la compilación del código. Se genera el fichero Makefile.
+  * Familiarizarse con el sistema operativo **Linux**, aprendiendo los comandos básicos necesarios para navegar por el sistema de archivos y ejecutar programas.
+  
+  * Conocer y comenzar a utilizar el entorno de desarrollo que se empleará a lo largo de las 5 prácticas:
 
-## Introducción a Linux ##
+    * **Git**, como herramienta de control de versiones. Se utiliza BitBucket.
 
-En primer lugar, se  revisarán las acciones típicas que un alumno debería realizar en una sesión de trabajo y que deberá conocer para el resto de prácticas. 
+    * **CMake**, para la generación y configuración del entorno de compilación. Se utiliza el fichero CMakeLists.txt.
+
+    * **Make**, para la compilación del código. Se genera el fichero Makefile.
+
+## El juego del tenis
+
+En esta práctica se proporciona un código en **C++** de una aplicación gráfica que utiliza las bibliotecas **OpenGL** y **GLUT**. La aplicación consiste en un **juego de tenis** en modo local para dos jugadores que comparten el mismo teclado y pantalla.  
+
+  * La raqueta de la derecha se controla con las teclas: **o** y **l** (arriba y abajo).  
+  * La raqueta de la izquierda se controla con las teclas: **w** y **s** (arriba y abajo).  
+
+
+## Introducción a Linux
+
+Antes de comenzar con el desarrollo, es necesario familiarizarse con algunas acciones básicas que se utilizarán en todas las prácticas:
+
+- **Navegación por el sistema de archivos**: `ls`, `cd`, `pwd`.
+- **Gestión de ficheros y directorios**: `mkdir`, `cp`, `mv`, `rm`.
+- **Comandos de ayuda**: `man`, `help`.  
+- **Edición de ficheros**: `nano`, `gedit` (opcionales: `vi`, `emacs`). 
+- **Compilación y depuración**: `gcc`, `g++`, `make`, `cmake`, `strace`. 
+
+## Herramientas de desarrollo: CMake, Make y Git (Bitbucket) ##
+
+El primer paso es hacer un **Fork** del repositorio creado para las prácticas de la asignatura. Un *Fork* es una copia de un repositorio que permite trabajar de manera independiente sin afectar al proyecto original.
+
+Para ello:
+
+1. Accede al repositorio original: [https://bitbucket.org/rcedazo/sii_c2526](https://bitbucket.org/rcedazo/sii_c2526).  
+2. En la interfaz web (menú con el icono `...`), selecciona la opción **Fork**.  
+3. Completa el formulario (es necesario autenticarse en Bitbucket):  
+   - El nombre del nuevo repositorio debe ser: `sii-DDDDD`  
+     (donde `DDDDD` es el número de matrícula).  
+   - El nivel de acceso debe ser **público**.  
+4. Pulsa en **Fork repository**.
+
+### Clonar el repositorio en local
+
+Una vez hecho el Fork, se debe crear una copia en el directorio de trabajo local.  
+Supongamos que el directorio de trabajo es `matricula/`.  
+
+Para ello se clona el repositorio creado. Se ejecuta:
+
+```
+$ git clone https://USUARIO_ACTUAL@bitbucket.org:USUARIO_PROPIETARIO/sii-DDDDD.git
+```
+o bien
+```
+$ git clone https://USUARIO_ACTUAL@bitbucket.org/USUARIO_PROPIETARIO/sii-DDDDD.git
+```
+
+Nota:
+
+* USUARIO_ACTUAL es tu usuario de Bitbucket.
+
+* USUARIO_PROPIETARIO es el dueño del repositorio.
+En las prácticas, normalmente coinciden ambos.
+Según la versión de Bitbucket, el delimitador puede ser : o /.
+
+#### Compilar con CMake y Make
+
+El repositorio contiene un fichero básico CMakeLists.txt, que define las reglas de compilación.
+Para generar el ejecutable:
+
+Sitúate en la carpeta del código fuente:
+
+
+```bash
+
+matricula/workspace/src
+
+```
+
+
+Crea un directorio de compilación y accede a él:
+
+
+```bash
+
+$ mkdir ../build
+$ cd ../build
+```
+
+
+Ejecuta CMake:
+
+
+```bash
+
+$ cmake ..
+```
+
+
+Esto genera los ficheros Makefile.
+
+Compila con:
+
+
+```bash
+
+$ make
+```
+
+El ejecutable se generará en el directorio build.
+
+## TRABAJO DEL ESTUDIANTE: Fichero README y movimiento de los objetos ##
+
+### 1. Crear el fichero README.md
+Cada persona debe añadir al repositorio un fichero **README.md** con una breve descripción del proyecto.  
+Este fichero será la carta de presentación del repositorio.
+
+### 2. Modificación del código: movimiento de objetos
+
+Además de trabajar con Git, en esta práctica es necesario modificar el código proporcionado para:
+
+* Dar movimiento a las raquetas.
+
+* Dar movimiento a la esfera.
+
+Con ello se consigue que el juego empiece a ser interactivo y deje de estar estático.
+
+### 3. Control de versiones con Git
+
+En esta práctica se utilizan algunos de los comandos básicos de Git, que se necesitarán en todas las prácticas posteriores. La ayuda online se obtiene con:
+
+
+```bash
+$ git help
+
+```
+ 
+Los más importantes que deben usarse ahora son:
+
+Consultar el estado y el historial:
+
+```bash
+
+$ git status
+$ git log
+```
+
+
+Añadir cambios al área de preparación:
+
+
+```bash
+
+$ git add fichero1 fichero2 directorio1
+```
+
+
+Confirmar los cambios con un mensaje:
+
+
+```bash
+
+$ git commit -m "Mensaje del commit"
+```
+
+
+Subir los cambios al repositorio remoto:
+
+
+```bash
+
+$ git push origin master
+```
+
+
+Actualizar el repositorio local con los últimos cambios:
+
+
+```bash
+
+$ git pull
+```
+
+
+Crear etiquetas para marcar versiones:
+
+
+```bash
+
+$ git tag -a v1.1 -m "Curso 2025/26 Mensaje versión 1.1"
+$ git push origin v1.1
+```
+
+
+Nota: Al finalizar esta práctica, debe subirse al repositorio remoto y crearse una etiqueta con el mensaje "Fin de la práctica 1" para marcar el hito alcanzado.
+
+
+## Recursos adicionales a Linux ##
+
+El contenido de esta sección no forma parte de los objetivos principales de la práctica, pero puede resultar útil para aquellos estudiantes que deseen profundizar en el uso de Linux y las herramientas de desarrollo.  
 
 1. Recordatorio del porqué de la filosofía espartana de UNIX:
 
@@ -78,133 +269,10 @@ En primer lugar, se  revisarán las acciones típicas que un alumno debería rea
 
       * strace 
 
-10.   Clientes de correo: mailx, pine, thunderbird, evolution
+10.   Clientes de correo: mailx, pine, thunderbird, evolution.
 
-
-En esta práctica también se proporciona un código C++ de una aplicación gráfica
-utilizando las bibliotecas OpenGL y GLUT. La aplicación es el juego del
-tenis que funciona en modo local para dos jugadores, en el que utilizan
-el mismo teclado y pantalla.
-
-
-## Trabajo previo: CMake, git y bitbucket ##
-
-El primer paso es hacer un "Fork" del repositorio creado para las
-prácticas de la asignatura. Un “Fork” es una copia de un repositorio.
-Permite trabajar independientemente en un repositorio sin afectar al
-proyecto original.
-
-Para ello, navega al repositorio original: [https://bitbucket.org/rcedazo/sii_c2526](https://bitbucket.org/rcedazo/sii_c2526)
-
-y desde la interfaz web (icono ...), selecciona la opción *Fork*. Aparecerá un formulario donde debes completar (se requiere autenticación en Bitbucket):
-
-* El nombre del nuevo repositorio debe llamarse *sii-DDDDD* (siendo DDDDD el número de matrícula)
-
-* El nivel de acceso debe ser *"público"*.
-
-Tras esto, pulsa en *Fork repository*.
-
-El siguiente paso es crear una copia en local para trabajar dentro del directorio de trabajo creado previamente (p. ej. cd matricula). Para ello se hace un "Clone" del repositorio creado:
-
-```
-$ git clone https://USUARIO_ACTUAL@bitbucket.org:USUARIO_PROPIETARIO/sii-DDDDD.git
-```
-o bien
-```
-$ git clone https://USUARIO_ACTUAL@bitbucket.org/USUARIO_PROPIETARIO/sii-DDDDD.git
-```
-
-donde USUARIO_ACTUAL es el usuario del alumno que clona el repositorio y USUARIO_PROPIETARIO es el dueño del repositorio (en el caso de las prácticas de los alumnos, se suele utilizar el mismo identificador para el USUARIO_ACTUAL y para el USUARIO_PROPIETARIO; se muestran dos opciones porque dependiendo de la versión se utiliza como delimitador el carácter ":" o el carácter "/").
-
-Una vez hecho esto, hay que utilizar la herramienta CMake (Cross Platform Make) para generar el ejecutable. Se ofrece dentro del código una versión básica del fichero CMakeLists.txt. Este fichero contiene los mandatos que se van a ejecutar una vez que se modifica el código y hay que regenerar el ejecutable. Suponiendo que el código fuente se encuentra en matricula/workspace/src, se crea el directorio matricula/workspace/build, se accede a él y se ejecuta:
-
-```
-$ cmake ..
-```
-
-para generar los ficheros Makefile en el árbol de directorios que permitan mantener actualizado el código con la herramienta make. Finalmente, para generar el ejecutable hay que ejecutar el mandato make en el directorio de trabajo matricula/workspace/build.
-
-El alumno puede realizar los cambios propuestos tomando como referencia el Capítulo 1 del tutorial recomendado para la herramienta CMake además del material de apoyo disponible en el moodle de la asignatura.
-
-## EJERCICIO INDIVIDUAL ##
-
-El objetivo de este ejercicio es familiarizarse con las herramientas de desarrollo en Linux antes de empezar a modificar el código fuente facilitado para la realización de las prácticas. Para ello, los alumnos deben modificar las cabeceras de los ficheros fuente incorporando alguna etiqueta que les identifique como autores de ese código.
-
-Los alumnos deben añadir un fichero Changelog donde indique un texto descriptivo de los cambios realizados en el código antes de completar cada commit. 
-
-A continuación se enumeran algunos de los mandatos del git que se deben utilizar en esta práctica y que serán fundamentales para la correcta realización del resto de las prácticas. Recuerde que debe consultar el tutorial de git propuesto en el apartado de Referencias adicionales. La ayuda online de git se obtiene con la invocación de $ git help 
-Al final de la práctica los alumnos deberán ser capaces de editar ficheros en Linux, de interaccionar con soltura con el intérprete de mandatos y de compilar código fuente con CMake así como de gestionar correctamente el control de versiones del código fuente.
-
-El alumno debe familiarizarse con las opciones "status" y "log":
-
-```
-$ git status
-$ git log  
-```
-
-Los alumnos deben marcar localmente los ficheros cambiados mediante
-
-```
-$ git add fichero1 fichero2 directorio1
-```
-
-para añadirlos al siguiente commit. Una vez se hayan marcado los cambios, se realiza el "commit" local indicando un mensaje explicativo:
-
-```
-$ git commit -m 'Mensaje del commit'
-```
-
-A continuación, se debe subir el código al repositorio remoto:
-
-```
-$ git push origin master
-```
-
-Los alumnos deben actualizar su repositorio local con el último "commit" mediante el mandato "pull" (en este caso no debería haber conflictos):
-
-```
-$ git pull
-```
-
-Existen mandatos adicionales para:
-
-* Deshacer los cambios de un fichero modificado:
-```
-$ git checkout fichero1
-```
-* Crear una rama:
-```
-$ git branch nombre_rama
-```
-* Cambiar a una determinada rama:
-```
-$ git checkout nombre_rama
-```
-
-Por último, los alumnos deben crear una etiqueta (tag) para indicar el nuevo número de versión y enviarla al servidor remoto. Se pueden comprobar las etiquetas existentes:
-```
-$ git tag
-```
-A continuación, mediante los siguientes mandatos, se sube al repositorio la versión con etiqueta 1.1:
-
-```
-$ git tag -a v1.1 -m 'Curso 2025/26 Mensaje version 1.1'
-$ git push origin v1.1 
-```
-
-Las distintas etiquetas servirán para distinguir el trabajo realizado en cada una de las cinco prácticas. Al final de esta práctica, se debe haber creado una etiqueta en el repositorio con el mensaje 'Fin de la práctica 1' para marcar el hito.
-
-Los archivos que no quieren controlarse pueden ignorarse editando el fichero *.git/info/exclude*
-
-Recordar que se puede utilizar la interfaz gráfica de git y gitk si están instaladas en el equipo de trabajo: gitk o git-gui 
-
-*Los alumnos deben subir todo el código a Bitbucket para ser evaluados por los profesores al comienzo de la práctica 2.*
-
-## Referencias adicionales ##
+## Referencias ##
 
 * [Tutorial de CMake](https://www.johnlamp.net/?p=8)
-* [Material de apoyo para CMake en el moodle de la asignatura](https://moodle.upm.es/titulaciones/oficiales/pluginfile.php/11998280/mod_resource/content/1/T8-CMakeCTest.pdf)
 * [Tutorial de git](https://git-scm.com/docs/gittutorial)
-* [Material de apoyo para herramientas de control de versiones en el moodle de la asignatura](https://moodle.upm.es/titulaciones/oficiales/pluginfile.php/11998279/mod_resource/content/1/T8-ControlVersiones.pdf)
-* [Referencia sobre svn](http://svnbook.red-bean.com/index.es.html)
-* [Changelog: Qué es y cómo escribir un buen changelog](https://keepachangelog.com/en/0.3.0/)
+* [Cómo escribir un buen README en Markdown](https://www.makeareadme.com/)
