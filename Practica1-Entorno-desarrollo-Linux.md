@@ -2,11 +2,11 @@
 
 ## Objetivos de la práctica
 
-- Familiarizarse con el sistema operativo **Linux**, aprendiendo los comandos básicos necesarios para navegar por el sistema de archivos y ejecutar programas.  
-- Conocer y comenzar a utilizar el entorno de desarrollo que se empleará a lo largo de las cinco prácticas:  
-  - **Git**, como herramienta de control de versiones. Se utiliza BitBucket.
-  - **CMake**, para la generación y configuración del entorno de compilación. Se utiliza el fichero CMakeLists.txt.
-  - **Make**, para la compilación del código. Se genera el fichero Makefile.
+* Familiarizarse con el sistema operativo **Linux**, aprendiendo los comandos básicos necesarios para navegar por el sistema de archivos y ejecutar programas.  
+* Conocer y comenzar a utilizar el entorno de desarrollo que se empleará a lo largo de las 5 prácticas:  
+  * **Git**, como herramienta de control de versiones. Se utiliza BitBucket.
+  * **CMake**, para la generación y configuración del entorno de compilación. Se utiliza el fichero CMakeLists.txt.
+  * **Make**, para la compilación del código. Se genera el fichero Makefile.
 
 ## Introducción a Linux ##
 
