@@ -20,6 +20,8 @@ En esta práctica se proporciona un código en **C++** de una aplicación gráfi
   * La raqueta de la izquierda se controla con las teclas: **w** y **s** (arriba y abajo).  
 
 
+![tenis_p1.png](https://bitbucket.org/repo/E8beMLk/images/1417289909-tenis_p1.png)
+
 ## Introducción a Linux
 
 Antes de comenzar con el desarrollo, es necesario familiarizarse con algunas acciones básicas que se utilizarán en todas las prácticas:
