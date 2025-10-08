@@ -129,7 +129,11 @@ Además de trabajar con Git, en esta práctica es necesario modificar el código
 
 Con ello se consigue que el juego empiece a ser interactivo y deje de estar estático.
 
-### 3. Control de versiones con Git
+### 3. Crear el fichero .gitignore
+
+Se debe añadir un fichero **.gitignore** en la raíz del repositorio para evitar subir archivos generados automáticamente. Como mínimo debe contener:  workspace/build/
+
+### 4. Control de versiones con Git
 
 En esta práctica se utilizan algunos de los comandos básicos de Git, que se necesitarán en todas las prácticas posteriores. La ayuda online se obtiene con:
 
@@ -197,10 +201,6 @@ $ git push origin v1.1
 
 
 Nota: Al finalizar esta práctica, debe subirse al repositorio remoto y crearse una etiqueta con el mensaje "Fin de la práctica 1" para marcar el hito alcanzado.
-
-### 4. Crear el fichero .gitignore
-
-Se debe añadir un fichero **.gitignore** en la raíz del repositorio para evitar subir archivos generados automáticamente. Como mínimo debe contener:  build/
 
 
 ## Recursos adicionales a Linux ##
