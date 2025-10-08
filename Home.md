@@ -50,29 +50,3 @@ $ cd
 $ rm -rf matrícula
 $ rm /home/sii/.gitconfig
 ```
-
-## Configuración del acceso remoto a Bitbucket mediante API Tokens ##
-
-Si al intentar realizar un "git push" o cualquier operación remota aparece un problema de autenticación, es necesario generar un API Token en la cuenta de Bitbucket.  Esto proporciona un método más seguro de acceso.
-
-Para crear el token:
-
-1. Accede a "Personal settings → App passwords & API tokens → Create API token with scopes".  
-2. Indica un nombre descriptivo (por ejemplo: "SII-Prácticas") y selecciona los scopes necesarios:
-
-*  Repositories: Read.
-*  Repositories: Write.
-
-3. Copia el token generado (solo se muestra una vez).
-
-A continuación, puedes configurar Git para usarlo de forma automática. 
-
-Edita el fichero .git/config de tu repositorio y añade unas líneas similares a:
-
-[remote "origin"]
-    url = https://usuario_bitbucket:API_TOKEN@bitbucket.org/usuario_bitbucket/nombre_repositorio.git
-
-Nota:
-
-* Sustituye usuario_bitbucket por tu nombre de usuario en Bitbucket.
-* Sustituye API_TOKEN por el token recién creado.
