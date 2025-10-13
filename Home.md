@@ -1,5 +1,13 @@
 # Bienvenido al Wiki de las prácticas de Sistemas Informáticos Industriales (Curso 2025-2026)#
 
+En la siguiente figura se muestra la arquitectura completa del proyecto final, resultado de combinar las 5 prácticas. El sistema permite jugar al *tenis de forma distribuida*, es decir, desde dos ordenadores conectados por red.
+
+En el servidor se ejecuta el juego junto con un proceso logger, que guarda la información de las partidas usando una FIFO. En el cliente, el juego se comunica con un bot a través de memoria compartida, lo que permite que el jugador mueva su raqueta automáticamente.
+
+La comunicación entre servidor y cliente se realiza mediante sockets TCP/IP, que permiten intercambiar la información del estado del juego a través de la red.
+
+![tenis_final.png](https://bitbucket.org/repo/E8beMLk/images/4104430830-tenis_final.png)
+
 Aquí encontrarás los guiones y el código correspondiente a cada una de las prácticas:
 
 ## Listado de prácticas ##
