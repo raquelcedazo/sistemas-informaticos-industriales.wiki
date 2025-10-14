@@ -9,14 +9,11 @@ $ git checkout practica3
 
 # COMUNICACIÓN INTERPROCESO #
 
-Este ejercicio pretende poner en práctica dos mecanismos de comunicación vistos en la teoría:
+Este ejercicio pretende poner en práctica un mecanismo de comunicación visto en la teoría:
 
-* Las tuberías con nombre (FIFO).
 * Proyección de ficheros en memoria.
 
-Para ello se propone desarrollar dos programas:
-
-1. Programa **logger** (clase logger.cpp) que reciba del juego tenis una cadena de texto cada vez que alguno de los dos jugadores anota un punto. La comunicación entre el logger y el tenis se debe realizar mediante una tubería con nombre.
+Para ello se propone desarrollar:
 
 1. Programa **bot** (clase bot.cpp) que se encargue de controlar la raqueta1 de forma automática. La comunicación entre el **bot** y el **tenis** se debe realizar mediante el mecanismo de comunicación de ficheros proyectados en memoria.
 
@@ -24,34 +21,10 @@ Al finalizar la práctica se tendrán tres procesos ejecutando en nuestro equipo
 
 ![1030911270-esquema.png](https://bitbucket.org/repo/6L8Rg8/images/1167735620-1030911270-esquema.png)
 
-Recuerda que hay que modificar el CMakeLists.txt para añadir los nuevos programas (mediante ADD_EXECUTABLE) y subir la nueva rama al repositorio:
+Recuerda que hay que modificar el CMakeLists.txt para añadir el nuevo programa (mediante ADD_EXECUTABLE) y subir la nueva rama al repositorio:
 
 ```
 $ git push origin practica3
-```
-
-## Descripción del programa logger ##
-
-Se pide implementar un programa **logger** y los cambios necesarios en el código de la práctica 2 para que desde el juego se envíe al **logger** el nombre y el número de puntos que lleva un jugador en el momento que termina un tanto. Para ello hay que seguir los siguientes pasos:
-
-1. El programa **logger** es el encargado de crear la tubería (*mkfifo*), abrirla en modo lectura (*open*) y destruirla (*close* y *unlink*). Por tanto, el **logger** debe ser ejecutado antes que el **tenis**.
-
-1. El **logger** entra en un bucle infinito de recepción de datos (*read*) e imprime el mensaje por salida estándar.
-    
-1. Añadir el identificador de la tubería como atributo de la clase Mundo definida en el programa **tenis**.
-    
-1. Abrir la tubería (*open*) en modo escritura en el Init() de Mundo.
-    
-1. Enviar los datos cuando se produzcan puntos por la tubería (*write*). Esto se debe hacer en el OnTimer() de Mundo.
-    
-1. Cerrar la tubería adecuadamente (*close* en el destructor de Mundo).
-
-Un ejemplo de traza de ejecución del logger podría ser:
-
-```
-Jugador 1 marca 1 punto, lleva un total de 1 puntos.
-Jugador 2 marca 1 punto, lleva un total de 1 puntos.
-Jugador 2 marca 1 punto, lleva un total de 2 puntos.
 ```
 
 ## Descripción del programa bot ##
@@ -97,7 +70,6 @@ A continuación se recapitulan los pasos a seguir para el desarrollo del **bot**
 
 Se pide desarrollar al menos una de las siguientes funcionalidades a elegir por el alumno:
 
-* Completar el juego para que finalice cuando uno de los jugadores alcance los 3 puntos.
 * Hacer que el **bot** también pueda controlar la raqueta2 si detecta que durante 10 segundos no ha pulsado ninguna tecla.
 
 Una vez desarrollado el ejercicio propuesto, haz un merge de la rama practica3 con la rama master:
