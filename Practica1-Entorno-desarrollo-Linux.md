@@ -173,12 +173,12 @@ $ git commit -m "Mensaje del commit"
 ```
 
 
-Subir los cambios al repositorio remoto:
+Subir los cambios al repositorio remoto (**Muy importante**: lee la aclaración sobre el acceso remoto en Bitbucket en el siguiente apartado):
 
 
 ```bash
 
-$ git push origin master
+$ git push
 ```
 
 
@@ -190,7 +190,6 @@ Actualizar el repositorio local con los últimos cambios:
 $ git pull
 ```
 
-
 Crear etiquetas para marcar versiones:
 
 
@@ -200,9 +199,27 @@ $ git tag -a v1.1 -m "Curso 2025/26 Mensaje versión 1.1"
 $ git push origin v1.1
 ```
 
-
 Nota: Al finalizar esta práctica, debe subirse al repositorio remoto y crearse una etiqueta con el mensaje "Fin de la práctica 1" para marcar el hito alcanzado.
 
+### Aclaración sobre el acceso remoto en Bitbucket
+
+Si al intentar realizar un `git push` o cualquier operación remota aparece un problema de autenticación, es necesario generar un **API Token** en la cuenta de Bitbucket. Este sistema proporciona un método más seguro de acceso.
+
+Para crear el token:
+
+1. Accede a **Personal Bitbucket settings → App passwords → [Go To API Tokens](https://id.atlassian.com/manage-profile/security/api-tokens) → Create API token with scopes**.  
+2. Indica un nombre descriptivo (por ejemplo: `SII-Practicas`) y selecciona los **scopes** necesarios:
+
+   - `Repositories: Read`: read:repository:bitbucket
+   - `Repositories: Write`: write:repository:bitbucket
+
+3. Copia el token generado a un archivo (sólo se muestra una vez).
+
+A continuación, puedes configurar Git para usar el token de forma automática. De esta manera, cada vez que se haga git push, Git recordará las credenciales. Edita el fichero **`.git/config`** de tu repositorio y añade el token donde se indica:
+
+```bash
+[remote "origin"]
+    url = https://usuario_bitbucket**:API_TOKEN**@bitbucket.org/usuario_bitbucket/nombre_repositorio.git
 
 ## Recursos adicionales a Linux ##
 
