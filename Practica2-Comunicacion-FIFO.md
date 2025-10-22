@@ -23,7 +23,7 @@ Para ello, se desarrollará un programa **logger** que recibirá información de
 
 Se pide implementar un programa **logger** y los cambios necesarios en el código de la práctica 2 para que desde el juego se envíe al logger el nombre y el número de puntos que lleva un jugador en el momento que termina un tanto. Para ello hay que seguir los siguientes pasos:
 
-1. Copia el programa logger.cpp de la carpeta external para utilizarlo como punto de inicio.
+1. Copia el programa logger.cpp de la carpeta external a tu carpeta src/. Este archivo es un esquema, debes completarlo.
 
 1. El programa logger es el encargado de crear la tubería (*mkfifo*), abrirla en modo lectura (*open*) y destruirla (*close* y *unlink*). Por tanto, el **logger** debe ser ejecutado antes que el **tenis**.
 
