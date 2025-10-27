@@ -220,6 +220,14 @@ A continuación, puedes configurar Git para usar el token de forma automática. 
 ```bash
 [remote "origin"]
     url = https://usuario_bitbucket**:API_TOKEN**@bitbucket.org/usuario_bitbucket/nombre_repositorio.git
+```
+
+Existe casos en los que, al crear el repositorio, éste se crea bajo un workspace de bitbucket, en vez de bajo el nombre del usuario directamente. En este caso, para configurar Git para usar el token de forma automática, edita el fichero **`.git/config`** de tu repositorio y añade el token donde se indica:
+
+```bash
+[remote "origin"]
+    url = https://usuario_bitbucket**:API_TOKEN**@bitbucket.org/workspace/nombre_repositorio.git
+```
 
 ## Recursos adicionales a Linux ##
 
