@@ -14,6 +14,7 @@ Aquí encontrarás los guiones y el código correspondiente a cada una de las pr
 
   * [Práctica 1 - Entorno de desarrollo bajo Linux](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica1-Entorno-desarrollo-Linux)
   * [Práctica 2 - Comunicación mediante tuberías con nombre (FIFO)](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica2-Comunicacion-FIFO)
+  * [Práctica 3 - Comunicación mediante archivo proyectado en memoria](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica3-Comunicacion-Archivo-Proyectado-Memoria)
 
 ## Versión de Ubuntu y paquetes ##
 
