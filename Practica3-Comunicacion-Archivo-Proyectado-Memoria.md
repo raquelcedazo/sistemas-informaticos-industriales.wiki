@@ -15,17 +15,11 @@ Este ejercicio pretende poner en práctica un mecanismo de comunicación visto e
 
 Para ello se propone desarrollar:
 
-1. Programa **bot** (clase bot.cpp) que se encargue de controlar la raqueta1 de forma automática. La comunicación entre el **bot** y el **tenis** se debe realizar mediante el mecanismo de comunicación de ficheros proyectados en memoria.
+* Programa **bot** (clase bot.cpp) que se encargue de controlar la raqueta1 de forma automática. La comunicación entre el **bot** y el **tenis** se debe realizar mediante el mecanismo de comunicación de **ficheros proyectados en memoria**.
 
-Al finalizar la práctica se tendrán tres procesos ejecutando en nuestro equipo con el esquema siguiente:
+Al finalizar esta práctica se tendrán tres procesos ejecutando en nuestro equipo con el esquema siguiente:
 
 ![1030911270-esquema.png](https://bitbucket.org/repo/6L8Rg8/images/1167735620-1030911270-esquema.png)
-
-Recuerda que hay que modificar el CMakeLists.txt para añadir el nuevo programa (mediante ADD_EXECUTABLE) y subir la nueva rama al repositorio:
-
-```
-$ git push origin practica3
-```
 
 ## Descripción del programa bot ##
 
@@ -46,19 +40,7 @@ public:
 };
 ```
 
-Y, por otra parte, el **tenis** debe modificarse según lo siguiente:
-
-* Añadir un atributo del tipo DatosMemCompartida en Mundo.h.
-* Añadir un atributo del tipo puntero a DatosMemCompartida en Mundo.h.
-* En el método OnTimer() de Mundo, actualizar los campos del atributo DatosMemCompartida e invocar al método OnKeyboardDown según el valor de la acción correspondiente.
-* En el método Init() de Mundo 
-
-      1. Crear un fichero del tamaño del atributo DatosMemCompartida (*open* y *write*) 
-      2. Proyectar el fichero en memoria (*mmap*). 
-      3. Cerrar el descriptor de fichero. 
-      4. Asignar la dirección de comienzo de la región creada al atributo de tipo puntero creado en el paso 2.
-
-A continuación se recapitulan los pasos a seguir para el desarrollo del **bot**:
+A continuación se describen los pasos a seguir para el desarrollo del **bot** (Existe un esquema del código en el directorio external. Puedes copiarlo al src/ y completarlo):
 
 1. Declarar una variable de tipo puntero a DatosMemCompartida.
 1. Abrir el fichero proyectado en memoria creado anteriormente en el **tenis** (*open*) y proyectarlo en memoria (*mmap*).
@@ -66,11 +48,24 @@ A continuación se recapitulan los pasos a seguir para el desarrollo del **bot**
 1. Asignar la dirección de comienzo de la región creada al atributo de tipo puntero creado en el paso 2.
 1. El **bot** entra en un bucle infinito incluyendo una llamada a *usleep*(25000) para que se suspenda durante 25 ms y en cada iteración hay que añadir la lógica necesaria para que el **bot**, en función de las coordenadas Y de la Esfera y la Raqueta, establezca la acción a realizar.
 
-# EJERCICIO PROPUESTO #
+## Modificaciones en el programa tenis ##
 
-Se pide desarrollar al menos una de las siguientes funcionalidades a elegir por el alumno:
+Y, por otra parte, el **tenis** debe modificarse según lo siguiente:
 
-* Hacer que el **bot** también pueda controlar la raqueta2 si detecta que durante 10 segundos no ha pulsado ninguna tecla.
+1. Añadir un atributo del tipo DatosMemCompartida en Mundo.h.
+2. Añadir un atributo del tipo puntero a DatosMemCompartida en Mundo.h.
+3. En el método OnTimer() de Mundo, actualizar los campos del atributo DatosMemCompartida e invocar al método OnKeyboardDown según el valor de la acción correspondiente.
+4. En el método Init() de Mundo:
+      1. Crear un fichero del tamaño del atributo DatosMemCompartida (*open* y *write*) 
+      2. Proyectar el fichero en memoria (*mmap*). 
+      3. Cerrar el descriptor de fichero. 
+      4. Asignar la dirección de comienzo de la región creada al atributo de tipo puntero creado en el paso 2.
+
+Recordad que hay que modificar el CMakeLists.txt para añadir el nuevo programa (mediante ADD_EXECUTABLE) y subir la nueva rama al repositorio:
+
+```
+$ git push origin practica3
+```
 
 Una vez desarrollado el ejercicio propuesto, haz un merge de la rama practica3 con la rama master:
 
@@ -80,4 +75,4 @@ $ git merge practica3
 $ git push origin master 
 ```
 
-Para finalizar el ejercicio individual, crea una etiqueta con el texto: 'Fin de la práctica 3'.
+Para marcar el hito, crea una etiqueta con el texto: 'Fin de la práctica 3'.
