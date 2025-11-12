@@ -55,7 +55,7 @@ Y, por otra parte, el **tenis** debe modificarse según lo siguiente:
 1. Añadir un atributo del tipo puntero a DatosMemCompartida en Mundo.h.
 2. En el método OnTimer() de Mundo, actualizar los campos del atributo DatosMemCompartida e invocar al método OnKeyboardDown según el valor de la acción correspondiente.
 3. En el método Init() de Mundo:
-      1. Crear un fichero del tamaño del atributo DatosMemCompartida (*open* y *ftruncate*).
+      1. Crear un fichero del tamaño de DatosMemCompartida (*open* y *ftruncate*).
       2. Proyectar el fichero en memoria (*mmap*). 
       3. Cerrar el descriptor de fichero. 
       4. Asignar la dirección de comienzo de la región creada al atributo de tipo puntero creado en el paso 1.
