@@ -132,7 +132,3 @@ $ git push origin master
 ```
 
 Y por último crea una etiqueta con el texto: 'Fin de la práctica 4'.
-
-# EJERCICIO OPCIONAL PROPUESTO #
-
-Se pide incorporar la captura de señales en el **servidor** (SIGINT, SIGTERM, SIGPIPE y SIGUSR2) para que saquen por la salida estándar el estado de terminación del proceso. En el caso de la recepción de la señal SIGUSR2, el proceso termina y se considera que termina correctamente (devuelve 0). En el resto de los casos, el proceso termina por la recepción de la señal y devolverá el valor de la señal que ha provocado la finalización del **servidor**.
