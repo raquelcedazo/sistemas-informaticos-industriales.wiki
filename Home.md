@@ -16,6 +16,7 @@ Aquí encontrarás los guiones y el código correspondiente a cada una de las pr
   * [Práctica 2 - Comunicación mediante tuberías con nombre (FIFO)](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica2-Comunicacion-FIFO)
   * [Práctica 3 - Comunicación mediante archivo proyectado en memoria](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica3-Comunicacion-Archivo-Proyectado-Memoria)
   * [Práctica 4 - Concurrencia](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica4-Concurrencia)
+  * [Práctica 5 - Comunicación con Sockets](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica5-Comunicacion-sockets)
 
 ## Versión de Ubuntu y paquetes ##
 
