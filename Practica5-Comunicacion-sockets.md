@@ -11,7 +11,7 @@ $ git checkout practica5
 
 Recuerda hacer el merge con la rama principal cuando termines la práctica.
 
-## Objetivos ##
+## VERSIÓN BÁSICA: UN SOLO CLIENTE ##
 
 Esta práctica tiene como objetivo desarrollar una versión del juego distribuida, utilizando los servicios proporcionados en POSIX para el manejo de sockets.
 
@@ -20,10 +20,6 @@ El esquema propuesto de los procesos para la realización de la práctica es el 
 ![3022657928-esquema-p4.png](https://bitbucket.org/repo/6L8Rg8/images/1312771854-3022657928-esquema-p4.png)
 
 Tanto el envío de coordenadas del **servidor** al **cliente** como de las teclas pulsadas del **cliente** al **servidor**, se realizan a través de un socket.
-
-## Comunicación local por sockets entre cliente y servidor ##
-
-En este caso se ejecutarán las dos aplicaciones (**cliente** y **servidor**) en la misma máquina utilizando la dirección local 127.0.0.1.
 
 En primer lugar, hay que eliminar las tuberías entre cliente y servidor de la anterior práctica como indica el esquema anterior.
 
@@ -52,45 +48,24 @@ Los cambios en el **cliente** son:
 
 Nota: Los programas **logger** y **bot** deben seguir funcionando correctamente siguiendo la especificación de las prácticas anteriores.
 
-## Comunicación distribuida por sockets entre cliente y servidor ##
+## Comunicación por sockets entre cliente y servidor ##
 
-Prueba en parejas la aplicación desarrollada. Para ello uno de los miembros de la pareja deberá ejecutar en su equipo los programas **servidor** y **logger**, mientras que el otro ejecutará los programas **cliente** y **bot**.
+En este caso se ejecutarán las dos aplicaciones (**cliente** y **servidor**) en la misma máquina utilizando la dirección local 127.0.0.1.
+
+Después, se puede probar en parejas. Para ello uno de los miembros de la pareja deberá ejecutar en su equipo los programas **servidor** y **logger**, mientras que el otro ejecutará los programas **cliente** y **bot**.
 
 Previamente a la ejecución, configura correctamente en el código la IP y puerto de escucha del servidor (utiliza el mandato **ifconfig** para ver la IP de las máquinas).
 
-Comprueba que todos los procesos funcionan adecuadamente. Una vez comprobado, haz un merge de la rama practica5 con la rama master:
+# VERSIÓN CONCURRENTE CON MÚLTIPLES CLIENTES #
 
-```
-$ git checkout master
-$ git merge practica5
-$ git push origin master 
-```
+El objetivo de este último ejercicio es permitir que jueguen dos **clientes**, uno con una raqueta distinta.
 
-Y por último crea una etiqueta con el texto: 'Fin de la práctica 5'.
-
-# EJERCICIO OPCIONAL PROPUESTO #
-
-El objetivo de este último ejercicio es permitir que varios **clientes** se puedan conectar y desconectar cuando quieran, y que los jugadores puedan efectivamente jugar de forma remota.
-
-## Requisitos ##
-
-Se resumen las funcionalidades que quedan por implementar en el sistema distribuido:
-
-1. Se quiere permitir que los **clientes** se puedan conectar en el instante que quieran. El **servidor** no debe quedar bloqueado por esperar a que los **clientes** se conecten.
-1. Se quiere permitir cualquier número de **clientes** "espectadores". De dichos espectadores, únicamente los dos primeros son los que efectivamente podrán controlar las raquetas.
-1. Los dos primeros **clientes** que se conecten podrán controlar las raquetas: el primero de ellos con las teclas 'w' y 's' y el segundo con las teclas 'l' y 'o'.
-1. El **servidor** debe de gestionar adecuadamente las desconexiones de los **clientes**.
-
-## Estructura del servidor ##
-
-Las tareas a realizar son las siguientes:
-
-1. Puesto que la aceptación de nuevos **clientes** es bloqueante, siempre se tiene que estar ejecutando el *accept*() si se quiere que los clientes puedan conectarse y desconectarse. Por lo tanto, es necesario crear un hilo para esta tarea.
-1. La recepción de las teclas del segundo **cliente** no debe bloquear al **servidor**. Por tanto, la solución es implementar otro hilo para recibir las órdenes del jugador 2 que esté a la espera de dichos mensajes.
+1. Puesto que la aceptación de nuevos **clientes** es bloqueante, el servidor siempre tiene que estar ejecutando el *accept*() si se quiere que los clientes puedan conectarse. El hilo se crea en el momento del accept() y se le pasa el índice del cliente.
+2. La recepción de las teclas de los clientes no deben bloquear al servidor. Por tanto, la solución es crear un hilo por cada cliente conectado para recibir sus comandos.
 
 ## Múltiples conexiones simultáneas ##
 
-Para permitir la conexión simultánea de múltiples **clientes**, es necesario mantener un socket por cada uno de dichos **clientes**. Para ello se declara en la clase CMundo de MundoServidor un vector de la STL de objetos de la clase Socket. Utilizar un vector STL permite añadir más cómodamente nuevos objetos, quitarlos y recorrer el vector de forma sencilla. Se sugiere implementar un método GestionaConexiones() que se encarga de realizar dicha gestión. De ese modo se tendría:
+Para permitir la conexión simultánea de varios **clientes**, es necesario mantener un socket por cada uno de dichos clientes. Para ello se declara en la clase CMundo de MundoServidor un vector de la STL de objetos de la clase Socket. Utilizar un vector STL permite añadir más cómodamente nuevos objetos, quitarlos y recorrer el vector de forma sencilla. Se sugiere implementar un método GestionaConexiones() que se encarga de realizar dicha gestión. De ese modo se tendría:
 
 ```
 class CMundo 
@@ -99,50 +74,27 @@ public:
    ...
    Socket servidor;
    std::vector<Socket> conexiones;
+   std::vector<std::string> nombres;
    void GestionaConexiones();
+   void RecibeComandosJugador(int indice);
    ...
 };
 ```
 
-En el **servidor** hay que lanzar un hilo de forma similar a como se hizo en la parte obligatoria de esta práctica. La tarea que tiene que hacer esta función es invocar al método GestionaConexiones(). Este método estará en un bucle infinito en el que se repite un *accept*() para que, cada vez que se conecte un cliente, se añada al vector de clientes conectados.
+El método GestionaConexiones() deberá:
 
-## Gestionar las desconexiones ##
+1. Ejecutarse en un hilo independiente.
+2. Permanecer en un bucle infinito invocando a accept().
+3. Cada vez que se conecte un cliente: recibir su nombre, almacenar el socket y el nombre en los vectores correspondientes, crear un hilo que ejecute el método RecibeComandosJugador(int indice), pasando como parámetro el índice del cliente dentro del vector.
 
-En cualquier instante los **clientes** pueden desconectarse. El **servidor** debe analizar y gestionar las conexiones adecuadamente.
+El índice del cliente permitirá identificar qué socket utilizar y qué raqueta controla dicho cliente.
 
-La forma más sencilla de detectar las desconexiones es en el envío realizado en la función OnTimer() en el lado del **servidor**. El envío se realiza a todos los **clientes** conectados. Por tanto, se podría utilizar el retorno de *send*() para realizar la eliminación del **cliente** del vector. No obstante, hay que tener en cuenta los efectos del borrado sobre el vector que se está recorriendo.
-
-Una solución sería recorrer el vector al revés, desde el final al comienzo, con lo que las eliminaciones no afectan al bucle:
 
 ```
-  void CMundo::OnTimer(int value) {
-     ...
-     for (i=conexiones.size()-1; i>=0; i--) {
-         if (conexiones[i].Send(cad,200) <= 0) {
-            conexiones.erase(conexiones.begin()+i);
-            if (i < 2) // Hay menos de dos clientes conectados
-              // Se resetean los puntos a cero
-         }
-     }
-  }
+void* hilo_conexiones(void* d)
+{
+    CMundo* p = (CMundo*) d;
+    p->GestionaConexiones();
+    return NULL;
+}
 ```
-
-Nótese que de este modo, si se han desconectado uno de los dos primeros clientes (los jugadores), entonces el primer espectador pasará a ocupar su lugar y comenzará una nueva partida poniendo los marcadores a cero.
-
-## Finalización del programa ##
-
-Hasta este punto, al cerrar el programa servidor, los hilos acaban de forma forzada. Es conveniente realizar un cierre ordenado de todos los hilos en ejecución.
-
-Para ello se deben seguir los siguientes pasos en el **servidor**:
-
-1. Añadir un atributo "acabar" que inicialmente valga 0.
-2. Establecer el valor de "acabar" a 1 en el destructor de la clase CMundo.
-3. Utilizar dicho atributo como condición de repetición en los bucles while() de todos los hilos:
-
-        while(!acabar)
-        {
-        ...
-        }
-
-4. Poner los identificadores de todos los hilos como atributos de la clase para que se puedan utilizar en el *pthread_join*.
-5. Ejecutar el *pthread_join* tantas veces como sea necesario en el destructor de la clase CMundo, para esperar a que terminen los hilos.
