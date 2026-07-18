@@ -1,4 +1,4 @@
-# Bienvenido al Wiki de las prácticas de Sistemas Informáticos Industriales (Curso 2025-2026)#
+# Bienvenido al Wiki de las prácticas de Sistemas Informáticos Industriales #
 
 En la siguiente figura se muestra la arquitectura completa del proyecto final, resultado de combinar las 5 prácticas. El sistema permite jugar al *tenis de forma distribuida*, es decir, desde dos ordenadores conectados por red.
 
@@ -12,11 +12,11 @@ Aquí encontrarás los guiones y el código correspondiente a cada una de las pr
 
 ## Listado de prácticas ##
 
-  * [Práctica 1 - Entorno de desarrollo bajo Linux](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica1-Entorno-desarrollo-Linux)
-  * [Práctica 2 - Comunicación mediante tuberías con nombre (FIFO)](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica2-Comunicacion-FIFO)
-  * [Práctica 3 - Comunicación mediante archivo proyectado en memoria](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica3-Comunicacion-Archivo-Proyectado-Memoria)
-  * [Práctica 4 - Concurrencia](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica4-Concurrencia)
-  * [Práctica 5 - Comunicación con Sockets](https://bitbucket.org/rcedazo/sii_c2526/wiki/Practica5-Comunicacion-sockets)
+  * [Práctica 1 - Entorno de desarrollo bajo Linux](https://github.com/raquelcedazo/sistemas-informaticos-industriales/wiki/Practica1-Entorno-desarrollo-Linux)
+  * [Práctica 2 - Comunicación mediante tuberías con nombre (FIFO)](https://github.com/raquelcedazo/sistemas-informaticos-industriales/wiki/Practica2-Comunicacion-FIFO)
+  * [Práctica 3 - Comunicación mediante archivo proyectado en memoria](https://github.com/raquelcedazo/sistemas-informaticos-industriales/wiki/Practica3-Comunicacion-Archivo-Proyectado-Memoria)
+  * [Práctica 4 - Concurrencia](https://github.com/raquelcedazo/sistemas-informaticos-industriales/wiki/Practica4-Concurrencia)
+  * [Práctica 5 - Comunicación con Sockets](https://github.com/raquelcedazo/sistemas-informaticos-industriales/wiki/Practica5-Comunicacion-sockets)
 
 ## Versión de Ubuntu y paquetes ##
 
