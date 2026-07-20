@@ -12,11 +12,11 @@ Aquí encontrarás los guiones y el código correspondiente a cada una de las pr
 
 ## Listado de prácticas ##
 
-  * [Práctica 1 - Entorno de desarrollo bajo Linux](https://github.com/raquelcedazo/sistemas-informaticos-industriales/wiki/Practica1-Entorno-desarrollo-Linux)
-  * [Práctica 2 - Comunicación mediante tuberías con nombre (FIFO)](https://github.com/raquelcedazo/sistemas-informaticos-industriales/wiki/Practica2-Comunicacion-FIFO)
-  * [Práctica 3 - Comunicación mediante archivo proyectado en memoria](https://github.com/raquelcedazo/sistemas-informaticos-industriales/wiki/Practica3-Comunicacion-Archivo-Proyectado-Memoria)
-  * [Práctica 4 - Concurrencia](https://github.com/raquelcedazo/sistemas-informaticos-industriales/wiki/Practica4-Concurrencia)
-  * [Práctica 5 - Comunicación con Sockets](https://github.com/raquelcedazo/sistemas-informaticos-industriales/wiki/Practica5-Comunicacion-sockets)
+  * [Práctica 1 - Entorno de desarrollo bajo Linux](Practica1-Entorno-desarrollo-Linux)
+  * [Práctica 2 - Comunicación mediante tuberías con nombre (FIFO)](Practica2-Comunicacion-FIFO)
+  * [Práctica 3 - Comunicación mediante archivo proyectado en memoria](Practica3-Comunicacion-Archivo-Proyectado-Memoria)
+  * [Práctica 4 - Concurrencia](Practica4-Concurrencia)
+  * [Práctica 5 - Comunicación con Sockets](Practica5-Comunicacion-sockets)
 
 ## Versión de Ubuntu y paquetes ##
 
