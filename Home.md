@@ -6,7 +6,7 @@ En el servidor se ejecuta el juego junto con un proceso logger, que guarda la in
 
 La comunicación entre servidor y cliente se realiza mediante sockets TCP/IP, que permiten intercambiar la información del estado del juego a través de la red.
 
-![tenis_final.png](https://bitbucket.org/repo/E8beMLk/images/4104430830-tenis_final.png)
+![tenis_final.png](images/tenis_final.png)
 
 Aquí encontrarás los guiones y el código correspondiente a cada una de las prácticas:
 

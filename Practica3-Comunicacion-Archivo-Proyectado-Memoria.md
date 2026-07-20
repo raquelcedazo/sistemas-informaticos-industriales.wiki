@@ -19,7 +19,7 @@ Para ello se propone desarrollar:
 
 Al finalizar esta práctica se tendrán tres procesos ejecutando en nuestro equipo con el esquema siguiente:
 
-![1030911270-esquema.png](https://bitbucket.org/repo/6L8Rg8/images/1167735620-1030911270-esquema.png)
+![1030911270-esquema.png](images/esquema.png)
 
 ## Descripción del programa bot ##
 

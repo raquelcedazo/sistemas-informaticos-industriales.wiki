@@ -19,7 +19,7 @@ Esta práctica tiene tres objetivos:
 
 El esquema propuesto de los procesos para la realización de la práctica es el siguiente:
 
-![1772254298-esquema-p3.png](https://bitbucket.org/repo/6L8Rg8/images/2027817144-1772254298-esquema-p3.png)
+![1772254298-esquema-p3.png](images/esquema-p3.png)
 
 El **cliente** es el programa desde donde se controlan las teclas del juego, mientras que el **servidor** es el que recibe la tecla pulsada y dibuja los movimientos. El juego se retransmite al **cliente**, de modo que en ambas ventanas se visualiza lo mismo.
 

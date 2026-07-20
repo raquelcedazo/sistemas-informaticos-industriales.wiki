@@ -17,7 +17,7 @@ Esta práctica tiene como objetivo desarrollar una versión del juego distribuid
 
 El esquema propuesto de los procesos para la realización de la práctica es el siguiente:
 
-![3022657928-esquema-p4.png](https://bitbucket.org/repo/6L8Rg8/images/1312771854-3022657928-esquema-p4.png)
+![3022657928-esquema-p4.png](images/esquema-p4.png)
 
 Tanto el envío de coordenadas del **servidor** al **cliente** como de las teclas pulsadas del **cliente** al **servidor**, se realizan a través de un socket.
 

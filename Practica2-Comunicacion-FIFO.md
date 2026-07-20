@@ -17,7 +17,7 @@ El objetivo principal de esta práctica es aprender a **crear y gestionar ramas 
 
 Para ello, se desarrollará un programa **logger** que recibirá información del juego tenis cada vez que uno de los jugadores marque un punto.
 
-![tenis_practica2.png](https://bitbucket.org/repo/E8beMLk/images/3327884816-tenis_practica2.png)
+![tenis_practica2.png](images/tenis_practica2.png)
 
 ## Descripción del programa logger ##
 
