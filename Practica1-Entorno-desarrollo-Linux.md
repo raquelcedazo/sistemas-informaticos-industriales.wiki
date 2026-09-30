@@ -122,100 +122,127 @@ Con ello se consigue que el juego empiece a ser interactivo y deje de estar est�
 
 Se debe añadir un fichero **.gitignore** en la raíz del repositorio para evitar subir archivos generados automáticamente. Como mínimo debe contener:  workspace/build/
 
-### 4. Control de versiones con Git
+## 4. Control de versiones con Git
 
-En esta práctica se utilizan algunos de los comandos básicos de Git, que se necesitarán en todas las prácticas posteriores. La ayuda online se obtiene con:
+En esta práctica se utilizan algunos de los comandos básicos de Git que se necesitarán también en las prácticas posteriores.
 
-
-```bash
-$ git help
-
-```
- 
-Los más importantes que deben usarse ahora son:
-
-Consultar el estado y el historial:
+La ayuda de Git se puede consultar mediante:
 
 ```bash
-
-$ git status
-$ git log
+git help
 ```
 
+Los comandos más importantes que deben utilizarse en esta práctica son:
 
-Añadir cambios al área de preparación:
-
+### Consultar el estado y el historial
 
 ```bash
-
-$ git add fichero1 fichero2 directorio1
+git status
+git log
 ```
 
+### Añadir cambios al área de preparación
 
-Confirmar los cambios con un mensaje:
-
+Para añadir determinados ficheros o directorios:
 
 ```bash
-
-$ git commit -m "Mensaje del commit"
+git add fichero1 fichero2 directorio1
 ```
 
-
-Subir los cambios al repositorio remoto (**Muy importante**: lee la aclaración sobre el acceso remoto en Bitbucket en el siguiente apartado):
-
+También se pueden añadir todos los cambios realizados mediante:
 
 ```bash
-
-$ git push
+git add .
 ```
 
-
-Actualizar el repositorio local con los últimos cambios:
-
+### Confirmar los cambios realizados
 
 ```bash
-
-$ git pull
+git commit -m "Mensaje del commit"
 ```
 
-Crear etiquetas para marcar versiones:
-
+### Subir los cambios al repositorio remoto
 
 ```bash
-
-$ git tag -a v1.1 -m "Curso 2025/26 Mensaje versión 1.1"
-$ git push origin v1.1
+git push
 ```
 
-Nota: Al finalizar esta práctica, debe subirse al repositorio remoto y crearse una etiqueta con el mensaje "Fin de la práctica 1" para marcar el hito alcanzado.
+### Actualizar el repositorio local
 
-### Aclaración sobre el acceso remoto en Bitbucket
-
-Si al intentar realizar un `git push` o cualquier operación remota aparece un problema de autenticación, es necesario generar un **API Token** en la cuenta de Bitbucket. Este sistema proporciona un método más seguro de acceso.
-
-Para crear el token:
-
-1. Accede a **Personal Bitbucket settings → App passwords → [Go To API Tokens](https://id.atlassian.com/manage-profile/security/api-tokens) → Create API token with scopes**.  
-2. Indica un nombre descriptivo (por ejemplo: `SII-Practicas`) y selecciona los **scopes** necesarios:
-
-   - `Repositories: Read`: read:repository:bitbucket
-   - `Repositories: Write`: write:repository:bitbucket
-
-3. Copia el token generado a un archivo (sólo se muestra una vez).
-
-A continuación, puedes configurar Git para usar el token de forma automática. De esta manera, cada vez que se haga git push, Git recordará las credenciales. Edita el fichero **`.git/config`** de tu repositorio y añade el token donde se indica:
+Para obtener los últimos cambios del repositorio remoto:
 
 ```bash
-[remote "origin"]
-    url = https://usuario_bitbucket**:API_TOKEN**@bitbucket.org/usuario_bitbucket/nombre_repositorio.git
+git pull
 ```
 
-Existe casos en los que, al crear el repositorio, éste se crea bajo un workspace de bitbucket, en vez de bajo el nombre del usuario directamente. En este caso, para configurar Git para usar el token de forma automática, edita el fichero **`.git/config`** de tu repositorio y añade el token donde se indica:
+### Crear etiquetas para marcar versiones
+
+Para crear una etiqueta:
 
 ```bash
-[remote "origin"]
-    url = https://usuario_bitbucket**:API_TOKEN**@bitbucket.org/workspace/nombre_repositorio.git
+git tag -a v1.1 -m "Fin de la práctica 1"
 ```
+
+Y subirla al repositorio remoto:
+
+```bash
+git push origin v1.1
+```
+
+> **Nota:** Al finalizar esta práctica, todos los cambios deben haberse subido al repositorio remoto y debe crearse una etiqueta con el mensaje **"Fin de la práctica 1"** para marcar el hito alcanzado.
+
+## 5. Acceso remoto a GitHub
+
+Para realizar operaciones como `git push` sobre un repositorio de GitHub es necesario autenticarse.
+
+GitHub **no permite utilizar la contraseña de la cuenta como contraseña para las operaciones Git realizadas mediante HTTPS**. En su lugar, puede utilizarse un **Personal Access Token (PAT)**.
+
+### Crear un Personal Access Token
+
+El token puede crearse desde GitHub accediendo a:
+
+**Perfil → Settings → Developer settings → Personal access tokens**
+
+Se recomienda utilizar un **Fine-grained personal access token**.
+
+Al crear el token:
+
+1. Introduce un nombre descriptivo, por ejemplo: `SII-Practicas`.
+2. Selecciona una fecha de caducidad adecuada.
+3. En **Repository access**, selecciona el repositorio con el que vas a trabajar.
+4. En **Repository permissions**, concede al menos permiso de lectura y escritura para **Contents**.
+5. Genera el token.
+6. **Copia y guarda el token**, ya que será necesario para autenticarte.
+
+### Utilizar el token
+
+Al realizar:
+
+```bash
+git push
+```
+
+Git puede solicitar las credenciales:
+
+```text
+Username: usuario_github
+Password:
+```
+
+En **Username** se introduce el nombre de usuario de GitHub.
+
+En **Password** se debe introducir el **Personal Access Token generado**, no la contraseña de la cuenta de GitHub.
+
+> **Importante:** El Personal Access Token es una credencial privada. **Nunca debe escribirse dentro del repositorio, incluirse en el fichero `.git/config`, añadirse al código ni subirse a GitHub.**
+
+Si aparece un mensaje similar a:
+
+```text
+remote: Invalid username or token.
+fatal: Authentication failed
+```
+
+comprueba que estás utilizando como contraseña el **Personal Access Token** y no la contraseña de tu cuenta de GitHub.
 
 ## Recursos adicionales a Linux ##
 
