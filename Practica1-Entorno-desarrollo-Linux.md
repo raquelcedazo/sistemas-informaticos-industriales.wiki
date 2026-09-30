@@ -31,19 +31,17 @@ Antes de comenzar con el desarrollo, es necesario familiarizarse con algunas acc
 - **Edición de ficheros**: `nano`, `gedit` (opcionales: `vi`, `emacs`). 
 - **Compilación y depuración**: `gcc`, `g++`, `make`, `cmake`, `strace`. 
 
-## Herramientas de desarrollo: CMake, Make y Git (Bitbucket) ##
+## Herramientas de desarrollo: CMake, Make y Git (GitHub) ##
 
 El primer paso es hacer un **Fork** del repositorio creado para las prácticas de la asignatura. Un *Fork* es una copia de un repositorio que permite trabajar de manera independiente sin afectar al proyecto original.
 
 Para ello:
 
 1. Accede al repositorio original: [https://github.com/raquelcedazo/sistemas-informaticos-industriales/](https://github.com/raquelcedazo/sistemas-informaticos-industriales/).  
-2. En la interfaz web (menú con el icono `...`), selecciona la opción **Fork**.  
-3. Completa el formulario (es necesario autenticarse en Bitbucket):  
+2. En la interfaz web, selecciona la opción **Fork** -> **Create a new fork**.  
+3. Completa el formulario (es necesario autenticarse en GitHub):  
    - El nombre del nuevo repositorio debe ser: `sii-DDDDD`  
      (donde `DDDDD` es el número de matrícula).  
-   - El nivel de acceso debe ser **público**.  
-4. Pulsa en **Fork repository**.
 
 ### Clonar el repositorio en local
 
