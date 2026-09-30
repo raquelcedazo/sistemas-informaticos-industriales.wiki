@@ -51,20 +51,10 @@ Supongamos que el directorio de trabajo es `matricula/`.
 Para ello se clona el repositorio creado. Se ejecuta:
 
 ```
-$ git clone https://USUARIO_ACTUAL@bitbucket.org:USUARIO_PROPIETARIO/sii-DDDDD.git
-```
-o bien
-```
-$ git clone https://USUARIO_ACTUAL@bitbucket.org/USUARIO_PROPIETARIO/sii-DDDDD.git
+$ git clone https://github.com/USUARIO_GITHUB/sii-DDDDD.git
 ```
 
-Nota:
-
-* USUARIO_ACTUAL es tu usuario de Bitbucket.
-
-* USUARIO_PROPIETARIO es el dueño del repositorio.
-En las prácticas, normalmente coinciden ambos.
-Según la versión de Github, el delimitador puede ser : o /.
+donde USUARIO_GITHUB es tu nombre de usuario en GitHub.
 
 #### Compilar con CMake y Make
 
