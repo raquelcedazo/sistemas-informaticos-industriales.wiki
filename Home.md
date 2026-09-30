@@ -26,7 +26,7 @@ la 24.04, que se puede descargar de aquí <http://www.ubuntu.com/download/deskto
 Necesitarás tener los siguientes paquetes instalados: **g++**, **git**, **freeglut3-dev**, **cmake** (en algunos casos ha dado un fallo de OpenGL y se ha resuelto instalando los paquetes **mesa-common-dev** y **libglu1-mesa-dev**). Opcionalmente, **gitk** y **cmake-gui**. Aparte de la información ya facilitada en clase, para más información sobre el concepto de paquete de software y su instalación, se puede consultar: https://help.ubuntu.com/community/InstallingSoftware
 
 **Requisito:** Para la realización de las prácticas se requiere tener una
-cuenta de usuario en **Bitbucket**, donde se vea claramente el nombre y
+cuenta de usuario en **GitHub**, donde se vea claramente el nombre y
 apellidos del alumno.
 
 **Muy importante**: El repositorio de prácticas del alumno debe permanecer
@@ -48,14 +48,14 @@ $ mkdir matrícula
 $ cd matrícula
 ```
 
-* Debes establecer la identidad para trabajar con Bitbucket:
+* Debes establecer la identidad para trabajar con GitHub:
 
 ```
 $ git config --global user.name "USUARIO"
-$ git config –-global user.email "EMAIL_BITBUCKET"
+$ git config –-global user.email "EMAIL"
 ```
 
- * Cuando termines tu sesión, acuérdate de borrar tu directorio de trabajo y la identidad de Bitbucket (archivo /home/sii/.gitconfig) tras haber salvaguardado tu trabajo en el repositorio:
+ * Cuando termines tu sesión, acuérdate de borrar tu directorio de trabajo y la identidad de GitHub (archivo /home/sii/.gitconfig) tras haber salvaguardado tu trabajo en el repositorio:
 
 ```
 $ cd
