@@ -52,7 +52,7 @@ $ cd matrícula
 
 ```
 $ git config --global user.name "USUARIO"
-$ git config –-global user.email "EMAIL"
+$ git config --global user.email "EMAIL"
 ```
 
  * Cuando termines tu sesión, acuérdate de borrar tu directorio de trabajo y la identidad de GitHub (archivo /home/sii/.gitconfig) tras haber salvaguardado tu trabajo en el repositorio:
