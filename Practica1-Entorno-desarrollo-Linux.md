@@ -37,7 +37,7 @@ El primer paso es hacer un **Fork** del repositorio creado para las prácticas d
 
 Para ello:
 
-1. Accede al repositorio original: [https://bitbucket.org/rcedazo/sii_c2526](https://bitbucket.org/rcedazo/sii_c2526).  
+1. Accede al repositorio original: [https://github.com/raquelcedazo/sistemas-informaticos-industriales/](https://github.com/raquelcedazo/sistemas-informaticos-industriales/).  
 2. En la interfaz web (menú con el icono `...`), selecciona la opción **Fork**.  
 3. Completa el formulario (es necesario autenticarse en Bitbucket):  
    - El nombre del nuevo repositorio debe ser: `sii-DDDDD`  
@@ -66,7 +66,7 @@ Nota:
 
 * USUARIO_PROPIETARIO es el dueño del repositorio.
 En las prácticas, normalmente coinciden ambos.
-Según la versión de Bitbucket, el delimitador puede ser : o /.
+Según la versión de Github, el delimitador puede ser : o /.
 
 #### Compilar con CMake y Make
 
