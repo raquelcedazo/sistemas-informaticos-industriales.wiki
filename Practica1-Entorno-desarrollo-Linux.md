@@ -193,56 +193,79 @@ git push origin v1.1
 
 ## 5. Acceso remoto a GitHub
 
-Para realizar operaciones como `git push` sobre un repositorio de GitHub es necesario autenticarse.
+Para realizar operaciones sobre el repositorio remoto, como `git clone`, `git pull` o `git push`, es necesario autenticarse en GitHub.
 
-GitHub **no permite utilizar la contraseña de la cuenta como contraseña para las operaciones Git realizadas mediante HTTPS**. En su lugar, puede utilizarse un **Personal Access Token (PAT)**.
+GitHub **no permite utilizar la contraseña de la cuenta para las operaciones Git realizadas mediante HTTPS**. En su lugar, se utilizará un **Personal Access Token (classic)**.
 
-### Crear un Personal Access Token
+### Crear un Personal Access Token (classic)
 
-El token puede crearse desde GitHub accediendo a:
+Accede a GitHub y entra en:
 
-**Perfil → Settings → Developer settings → Personal access tokens**
+**Perfil → Settings → Developer settings → Personal access tokens → Tokens (classic)**
 
-Se recomienda utilizar un **Fine-grained personal access token**.
+Pulsa **Generate new token → Generate new token (classic)**.
 
-Al crear el token:
+Configura el token de la siguiente forma:
 
-1. Introduce un nombre descriptivo, por ejemplo: `SII-Practicas`.
-2. Selecciona una fecha de caducidad adecuada.
-3. En **Repository access**, selecciona el repositorio con el que vas a trabajar.
-4. En **Repository permissions**, concede al menos permiso de lectura y escritura para **Contents**.
-5. Genera el token.
-6. **Copia y guarda el token**, ya que será necesario para autenticarte.
+1. En **Note**, introduce un nombre descriptivo, por ejemplo:
 
-### Utilizar el token
+   `SII-Practicas`
 
-Al realizar:
+2. En **Expiration**, selecciona una fecha de caducidad que cubra el periodo durante el que vayas a realizar las prácticas.
 
-```bash
+3. En **Select scopes**, marca:
+
+   **☑ `repo` — Full control of private repositories**
+
+   Este permiso permite realizar las operaciones necesarias de lectura y escritura sobre los repositorios a los que tenga acceso la cuenta.
+
+4. Pulsa **Generate token**.
+
+5. **Copia y guarda el token generado.** GitHub solo permite visualizarlo en el momento de su creación.
+
+### Utilizar el token desde Git
+
+Al ejecutar una operación que necesite autenticación, por ejemplo:
+
+```bash id="3z3pbp"
 git push
 ```
 
-Git puede solicitar las credenciales:
+Git puede solicitar:
 
-```text
-Username: usuario_github
-Password:
+```text id="f2txbt"
+Username for 'https://github.com':
 ```
 
-En **Username** se introduce el nombre de usuario de GitHub.
+Introduce tu **nombre de usuario de GitHub**.
 
-En **Password** se debe introducir el **Personal Access Token generado**, no la contraseña de la cuenta de GitHub.
+A continuación solicitará:
 
-> **Importante:** El Personal Access Token es una credencial privada. **Nunca debe escribirse dentro del repositorio, incluirse en el fichero `.git/config`, añadirse al código ni subirse a GitHub.**
+```text id="4t7pcu"
+Password for 'https://usuario@github.com':
+```
 
-Si aparece un mensaje similar a:
+En este campo debes introducir el **Personal Access Token**, no la contraseña de tu cuenta de GitHub.
 
-```text
+> **Nota:** Al pegar el token en el terminal no aparecerán caracteres, asteriscos ni ningún otro símbolo en pantalla. Es el comportamiento normal del terminal para la introducción de contraseñas. Pega el token y pulsa **Enter**.
+
+> **Importante:** El Personal Access Token es una credencial privada. **No debe incluirse nunca en el código, en el fichero `.git/config`, en el README ni en ningún otro fichero que pueda subirse al repositorio.**
+
+### Si aparece un error de autenticación
+
+Si al ejecutar `git push` aparece un mensaje similar a:
+
+```text id="6nnl0c"
 remote: Invalid username or token.
 fatal: Authentication failed
 ```
 
-comprueba que estás utilizando como contraseña el **Personal Access Token** y no la contraseña de tu cuenta de GitHub.
+comprueba:
+
+- Que estás utilizando tu **nombre de usuario de GitHub**, no el nombre configurado mediante `git config user.name`.
+- Que en el campo de contraseña estás introduciendo el **Personal Access Token (classic)** y no la contraseña de GitHub.
+- Que el token no ha caducado.
+- Que el token tiene seleccionado el permiso **`repo` — Full control of private repositories**.
 
 ## Recursos adicionales a Linux ##
 
