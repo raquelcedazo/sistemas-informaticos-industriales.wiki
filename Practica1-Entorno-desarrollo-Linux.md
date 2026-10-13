@@ -104,9 +104,10 @@ El ejecutable se generará en el directorio build.
 
 ## TRABAJO DEL ESTUDIANTE: Fichero README y movimiento de los objetos ##
 
-### 1. Crear el fichero README.md
-Cada persona debe añadir al repositorio un fichero **README.md** con una breve descripción del proyecto.  
-Este fichero será la carta de presentación del repositorio.
+### 1. Modificar el fichero README.md
+Cada estudiante debe modificar el fichero **README.md** de su repositorio para incluir una breve descripción del proyecto y de las funcionalidades que se vayan desarrollando.
+
+Este fichero es la carta de presentación del repositorio y debe mantenerse actualizado a medida que avance el proyecto.
 
 ### 2. Modificación del código: movimiento de objetos
 
